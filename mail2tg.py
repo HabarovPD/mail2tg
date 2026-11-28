@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 mail2tg authors
+
 """mail2tg — самостоятельный (self-hosted) мост «почта → Telegram» с ответами.
 
 Что делает:

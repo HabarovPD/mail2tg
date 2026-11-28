@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 mail2tg authors
+
 """Тесты ядра mail2tg — без сети: поддельные IMAP, Telegram и SMTP.
 
 Запуск:  python3 -m unittest discover -s tests -v
