@@ -1,0 +1,33 @@
+[Unit]
+Description=mail2tg — почта (IMAP) в Telegram с ответами по SMTP
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mail2tg
+Group=mail2tg
+WorkingDirectory=/opt/mail2tg
+EnvironmentFile=/etc/mail2tg/env
+ExecStart=/opt/mail2tg/.venv/bin/python /opt/mail2tg/mail2tg.py -c /opt/mail2tg/config.toml run
+Restart=always
+RestartSec=10
+TimeoutStopSec=20
+
+# Изоляция: процессу нужен только свой каталог data/
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/mail2tg/data
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mail2tg
+
+[Install]
+WantedBy=multi-user.target
